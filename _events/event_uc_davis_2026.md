@@ -1,6 +1,6 @@
 ---
 layout: post
-date: 2026-12-01 07:59:00-0400
+date: 2026-12-08 07:59:00-0400
 exact_date: true
 inline: true
 ---
