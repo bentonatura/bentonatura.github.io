@@ -20,16 +20,22 @@ $(document).ready(function () {
   });
   $(".publications ol.bibliography li").has(".abstract-toggle").addClass("has-abstract");
 
-  // arriving at a paper via a link or the search (#entry-key) opens its abstract
-  function openAbstractFromHash() {
+  // arriving via a link or the search (#id) opens the paper's abstract, or the
+  // archive the event is in
+  function openFromHash() {
     if (!window.location.hash) return;
     var entry = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
     if (!entry) return;
+    var archive = entry.closest("details:not([open])");
+    if (archive) {
+      archive.open = true;
+      entry.scrollIntoView();
+    }
     var toggle = $(entry).find(".abstract-toggle").first();
     if (toggle.length && !$(entry).find(".abstract.hidden").hasClass("open")) toggle.trigger("click");
   }
-  openAbstractFromHash();
-  $(window).on("hashchange", openAbstractFromHash);
+  openFromHash();
+  $(window).on("hashchange", openFromHash);
   // "Copy" in an opened BibTeX block: copy the entry, confirm briefly
   $(".copy-bibtex").click(function (e) {
     e.stopPropagation();

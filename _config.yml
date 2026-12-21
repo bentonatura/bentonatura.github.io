@@ -13,6 +13,7 @@ description: > # the ">" symbol means to ignore newlines until "footer_text:"
   point methods, strongly polynomial algorithms and combinatorial optimization.
 footer_text:
 keywords: bento natura, columbia university, mathematics, theoretical computer science, optimization, linear programming, interior point methods, strongly polynomial algorithms, combinatorial optimization, operations research
+timezone: America/New_York # decides which day it is when past events move to the Archive
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: engineering_crown.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 

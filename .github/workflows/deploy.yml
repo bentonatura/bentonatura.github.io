@@ -5,6 +5,10 @@ on:
     branches:
       - master
       - main
+  # every day shortly after midnight in New York: past events move to the
+  # Archive, and the year in the footer turns over
+  schedule:
+    - cron: "17 5 * * *"
   workflow_dispatch:
 
 permissions:

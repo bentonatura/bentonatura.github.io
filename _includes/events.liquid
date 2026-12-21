@@ -1,12 +1,13 @@
 <div class="events">
   {% if site.events != blank %}
-    {% assign now = site.time | date: "%s" %}
+    {% comment %} an event counts as upcoming until its last day is over {% endcomment %}
+    {% assign today = site.time | date: "%Y-%m-%d" %}
     {% assign upcoming_events = "" | split: "" %}
     {% assign past_events = "" | split: "" %}
 
     {% for item in site.events %}
-      {% assign event_date = item.date | date: "%s" %}
-      {% if event_date >= now %}
+      {% assign last_day = item.end_date | default: item.date | date: "%Y-%m-%d" %}
+      {% if last_day >= today %}
         {% assign upcoming_events = upcoming_events | push: item %}
       {% else %}
         {% assign past_events = past_events | push: item %}
@@ -18,7 +19,7 @@
       <div class="table-responsive">
         <table class="table table-sm table-borderless">
           {% for item in upcoming_sorted %}
-            <tr>
+            <tr id="{{ item.slug }}">
               <th scope="row" style="width:15%">{% include event_date.liquid event=item %}</th>
               <td>
                 {% if item.inline %}
@@ -41,7 +42,7 @@
         <div class="table-responsive">
           <table class="table table-sm table-borderless">
             {% for item in past_sorted %}
-              <tr>
+              <tr id="{{ item.slug }}">
                 <th scope="row" style="width:15%">{% include event_date.liquid event=item %}</th>
                 <td>
                   {% if item.inline %}

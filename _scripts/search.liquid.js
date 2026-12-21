@@ -91,11 +91,15 @@ ninja.data = [
           title: '{{ title | escape | emojify | truncatewords: 13 }}',
           description: "{{ item.description | strip_html | strip_newlines | escape | strip }}",
           section: "{{ collection.label | capitalize }}",
-          {%- unless item.inline -%}
-            handler: () => {
-              window.location.href = "{{ item.url | relative_url }}";
-            },
-          {%- endunless -%}
+          {%- if collection.label == 'events' -%}
+            {%- comment -%} events have no page of their own: go to their row on the Events page {%- endcomment -%}
+            {%- capture item_url -%}/events/#{{ item.slug }}{%- endcapture -%}
+          {%- else -%}
+            {%- assign item_url = item.url -%}
+          {%- endif -%}
+          handler: () => {
+            window.location.href = "{{ item_url | relative_url }}";
+          },
         },
       {%- endfor -%}
     {%- endif -%}

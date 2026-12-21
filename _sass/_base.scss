@@ -972,9 +972,12 @@ body.about-page > .container[role="main"] {
   }
 
   tr {
+    scroll-margin-top: 5rem; // below the fixed navigation bar
     transition: background-color 0.2s ease;
 
-    &:hover {
+    // :target is the event picked in the search
+    &:hover,
+    &:target {
       background-color: var(--global-code-bg-color);
     }
   }
