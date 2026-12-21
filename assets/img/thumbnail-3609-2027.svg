@@ -15,7 +15,7 @@
   <rect width="1200" height="900" fill="url(#grid)"/>
   <!-- objective direction (maximize, to the right) -->
   <g stroke="#4338ca" stroke-opacity="0.45" stroke-width="4" marker-end="url(#ar)">
-    <line x1="150" y1="470" x2="270" y2="470"/><line x1="150" y1="560" x2="270" y2="560"/>
+    <line x1="85" y1="380" x2="205" y2="380"/><line x1="85" y1="470" x2="205" y2="470"/>
   </g>
   <polygon points="560,170 810,240 990,470 800,740 430,790 240,560 310,300"
     fill="#4338ca" fill-opacity="0.08" stroke="#4338ca" stroke-opacity="0.4" stroke-width="3"/>
