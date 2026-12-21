@@ -5,16 +5,18 @@ $(document).ready(function () {
     $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
   });
+  // the arrow after a paper's title
   $(".abstract-toggle").click(function () {
-    $(this).parent().find(".abstract.hidden").toggleClass("open");
-    $(this).parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().find(".bibtex.hidden.open").toggleClass("open");
-    $(this).find(".abstract-chevron").toggleClass("open");
+    var paper = $(this).closest("li");
+    var open = paper.find(".abstract.hidden").toggleClass("open").hasClass("open");
+    paper.find(".award.hidden, .bibtex.hidden").removeClass("open");
+    paper.find("button.bibtex").attr("aria-expanded", false);
+    $(this).attr("aria-expanded", open).find(".abstract-chevron").toggleClass("open", open);
   });
   // clicking anywhere on a paper (not only its title) toggles its abstract,
   // except on links, inside the opened abstract/bibtex, or while selecting text
   $(".publications ol.bibliography li").click(function (e) {
-    if ($(e.target).closest("a, button, .abstract-toggle, .hidden").length) return;
+    if ($(e.target).closest("a, button, .hidden").length) return;
     if (window.getSelection().toString()) return;
     $(this).find(".abstract-toggle").first().trigger("click");
   });
@@ -65,10 +67,10 @@ $(document).ready(function () {
     $(this).parent().parent().find(".award.hidden").toggleClass("open");
     $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
   });
-  $("a.bibtex").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
+  // "Cite", in the opened panel
+  $("button.bibtex").click(function () {
+    var open = $(this).closest(".abstract.hidden").find(".bibtex.hidden").toggleClass("open").hasClass("open");
+    $(this).attr("aria-expanded", open);
   });
   $("a").removeClass("waves-effect waves-light");
 

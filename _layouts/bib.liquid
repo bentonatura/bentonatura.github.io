@@ -75,7 +75,7 @@
         <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.socials.scholar_userid }}&citation_for_view={{ site.data.socials.scholar_userid }}:{{ entry.google_scholar_id }}" class="btn btn-sm z-depth-0" target="_blank" rel="noopener noreferrer" role="button"><i class="ai ai-google-scholar"></i><span class="btn-label">Scholar</span></a>
       {% endif %}
       {% if entry.bibtex_show %}
-        <a class="bibtex btn btn-sm z-depth-0" role="button"><i class="fa-solid fa-quote-right"></i><span class="btn-label">Cite</span></a>
+        <button type="button" class="bibtex btn btn-sm z-depth-0" aria-expanded="false"><i class="fa-solid fa-quote-right"></i><span class="btn-label">Cite</span></button>
       {% endif %}
       {% comment %}Abstract toggled via title click{% endcomment %}
       <!-- Supplementary -->
@@ -124,13 +124,13 @@
     </div>
     {% endcapture %}
     {% assign has_details = false %}
-    {% if entry.abstract or entry_actions contains '<a ' %}
+    {% if entry.abstract or entry.bibtex_show or entry_actions contains '<a ' %}
       {% assign has_details = true %}
     {% endif %}
 
     {% comment %}
-      PDF icon (shown on Publications and Preprints): arXiv PDF if there is
-      one, else the PDF hosted here, else the publisher's version via DOI.
+      PDF icon: arXiv PDF if there is one, else the PDF hosted here, else the
+      publisher's version via DOI.
     {% endcomment %}
     {% assign pdf_link = nil %}
     {% if entry.arxiv %}
@@ -153,9 +153,14 @@
 
     <!-- Title -->
     {% if has_details %}
-      {% comment %} keep the last word and the chevron on one line {% endcomment %}
+      {% comment %}
+        The arrow is the button that opens the abstract and links; a click
+        anywhere on the paper does the same (assets/js/common.js). The title
+        stays plain text, so it can be selected and copied. Its last word and
+        the arrow are kept on one line.
+      {% endcomment %}
       {% assign title_words = entry.title | split: ' ' %}
-      <div class="title abstract-toggle" style="cursor: pointer;">{{ title_words | pop | join: ' ' }} <span class="title-end">{{ title_words | last }}&nbsp;<i class="fa-solid fa-chevron-down abstract-chevron"></i></span></div>
+      <div class="title">{{ title_words | pop | join: ' ' }} <span class="title-end">{{ title_words | last }}&nbsp;<button type="button" class="abstract-toggle" aria-expanded="false" aria-controls="{{ entry.key }}-details" aria-label="Abstract and links: {{ entry.title | strip_html | replace: '\ell_', 'ℓ' | remove: '$' | escape }}"><i class="fa-solid fa-chevron-down abstract-chevron" aria-hidden="true"></i></button></span></div>
     {% else %}
       <div class="title">{{ entry.title }}</div>
     {% endif %}
@@ -401,7 +406,7 @@
 
     {% if has_details %}
       <!-- Hidden details panel: abstract, links and BibTeX -->
-      <div class="abstract hidden">
+      <div class="abstract hidden" id="{{ entry.key }}-details">
         {{ entry_actions }}
         {% if entry.abstract %}
           <p>{{ entry.abstract }}</p>

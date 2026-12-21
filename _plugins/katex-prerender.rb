@@ -49,7 +49,7 @@ module Jekyll
           tail = parts[i][m.end(0)..]
           glued = tail[/\A[^\s$]+/]
           if glued
-            out = %(<span style="white-space:nowrap">#{out}#{glued}</span>)
+            out = %(<span class="math-glued">#{out}#{glued}</span>)
             tail = tail[glued.length..]
           end
           parts[i] = parts[i][0...m.begin(0)] + out + tail

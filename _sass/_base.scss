@@ -155,6 +155,18 @@ strong {
   color: inherit;
 }
 
+// math and the punctuation right after it (_plugins/katex-prerender.rb) stay
+// on one line; on phones a long formula may still wrap after a + or =
+.math-glued {
+  white-space: nowrap;
+
+  @media (max-width: 575px) {
+    .katex-html {
+      white-space: normal;
+    }
+  }
+}
+
 hr {
   border-top: 1px solid var(--global-divider-color);
 }
@@ -1599,6 +1611,10 @@ footer.sticky-bottom {
       &.has-abstract {
         cursor: pointer;
 
+        .title:hover {
+          color: var(--global-theme-color);
+        }
+
         .hidden {
           cursor: auto;
         }
@@ -1639,13 +1655,21 @@ footer.sticky-bottom {
         font-size: 1.1em;
         line-height: 1.4;
 
-        &.abstract-toggle:hover {
-          color: var(--global-theme-color);
-        }
-
         .title-end {
           white-space: nowrap;
           color: inherit; // follow the title's hover colour (a global rule colours spans)
+        }
+
+        // the arrow, with a larger area to click or tap than it shows
+        .abstract-toggle {
+          margin: -0.3em -0.45em;
+          padding: 0.3em 0.45em;
+          border: none;
+          border-radius: 4px;
+          background: none;
+          color: inherit;
+          font: inherit;
+          cursor: pointer;
         }
 
         .abstract-chevron {
@@ -1654,8 +1678,20 @@ footer.sticky-bottom {
           transition: transform 0.2s ease, opacity 0.2s ease;
         }
 
-        &:hover .abstract-chevron {
+        &:hover .abstract-chevron,
+        .abstract-toggle:focus-visible .abstract-chevron {
           opacity: 0.7;
+        }
+
+        // the keyboard focus ring goes around the arrow, clear of the text
+        .abstract-toggle:focus-visible {
+          outline: none;
+
+          .abstract-chevron {
+            outline: 2px solid var(--global-theme-color);
+            outline-offset: 2px;
+            border-radius: 2px;
+          }
         }
 
         .abstract-chevron.open {
@@ -1709,7 +1745,7 @@ footer.sticky-bottom {
           column-gap: 1.1rem;
           row-gap: 0.2rem;
 
-          a.btn + a.btn::before {
+          .btn + .btn::before {
             display: none;
           }
         }
@@ -1760,7 +1796,7 @@ footer.sticky-bottom {
           margin-top: 0.1rem;
         }
 
-        a.btn {
+        .btn {
           margin: 0 0 0.3rem;
           box-shadow: none;
           transition: color 0.2s ease, background-color 0.2s ease;
@@ -1817,7 +1853,7 @@ footer.sticky-bottom {
       .links.actions {
         margin-top: 0.35rem;
 
-        a.btn {
+        .btn {
           padding: 0;
           border: none;
           border-radius: 0;
@@ -1843,7 +1879,7 @@ footer.sticky-bottom {
             text-decoration: none;
           }
 
-          + a.btn::before {
+          + .btn::before {
             content: "";
             display: inline-block;
             width: 1px;
@@ -1872,14 +1908,11 @@ footer.sticky-bottom {
 
       .hidden {
         font-size: 0.9em;
-        max-height: 0px;
+        height: 0;
         overflow: hidden;
         text-align: left;
-        transition-property: 0.15s ease;
-        -moz-transition: 0.15s ease;
-        -ms-transition: 0.15s ease;
-        -o-transition: 0.15s ease;
-        transition: all 0.15s ease;
+        interpolate-size: allow-keywords; // lets the height animate to auto
+        transition: height 0.15s ease;
 
         p {
           line-height: 1.55em;
@@ -1900,12 +1933,7 @@ footer.sticky-bottom {
       }
 
       .hidden.open {
-        max-height: 100em;
-        transition-property: 0.15s ease;
-        -moz-transition: 0.15s ease;
-        -ms-transition: 0.15s ease;
-        -o-transition: 0.15s ease;
-        transition: all 0.15s ease;
+        height: auto; // as tall as the abstract and BibTeX need, also on phones
       }
 
       // opened abstracts get the same light-blue bar as the page subtitles
@@ -2006,12 +2034,14 @@ footer.sticky-bottom {
   }
 }
 
-// PDF icon in the top right of each paper; only on Publications/Preprints.
+// PDF icon in the top right of each paper on Publications, Preprints and
+// Selected Works.
 .publications .entry-pdf {
   display: none;
 }
 
-.publications.by-year {
+.publications.by-year,
+.publications.flush {
   ol.bibliography li {
     position: relative;
 
@@ -2035,6 +2065,20 @@ footer.sticky-bottom {
       text-decoration: none;
     }
   }
+}
+
+// Selected Works: less padding above the title, and the cards reach 3px
+// further out, so the icon still ends where the text does
+.publications.flush .entry-pdf {
+  top: calc(0.75rem - 9.3px);
+  right: calc(0.75rem + 3px);
+}
+
+// keyboard focus, which bootstrap removes from its buttons
+.publications a:focus-visible,
+.publications button:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
 }
 
 // The thesis sits below the year groups, labelled "Thesis" in the year column.
