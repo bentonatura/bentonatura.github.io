@@ -87,7 +87,11 @@ ninja.data = [
           {%- else -%}
             {%- assign title = item.title | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
           {%- endif -%}
-          id: "{{ collection.label }}-{{ title | slugify }}",
+          {%- if collection.label == 'teaching' and item.category -%}
+            {%- comment -%} the same course in several years: say which one {%- endcomment -%}
+            {%- assign title = title | append: ', ' | append: item.category -%}
+          {%- endif -%}
+          id: "{{ collection.label }}-{{ item.slug }}",
           title: '{{ title | escape | emojify | truncatewords: 13 }}',
           description: "{{ item.description | strip_html | strip_newlines | escape | strip }}",
           section: "{{ collection.label | capitalize }}",
