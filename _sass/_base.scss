@@ -86,6 +86,26 @@ footer {
   view-transition-name: site-footer;
 }
 
+// the line under the current page glides to the new one, and the large name on
+// the homepage becomes the small one in the menu bar
+.navbar .nav-item.active > .nav-link::after {
+  view-transition-name: menu-line;
+}
+
+.hero-name,
+.brand-name {
+  display: inline-block;
+  line-height: 1.02; // as .post-title: the same proportions, so one covers the other
+  view-transition-name: name;
+}
+
+::view-transition-group(menu-line),
+::view-transition-group(name) {
+  z-index: 1; // above the menu bar
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 0.25s;
