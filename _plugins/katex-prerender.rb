@@ -2,17 +2,37 @@ require "cgi"
 require "json"
 require "open3"
 
-# Renders $...$ and $$...$$ math to HTML with KaTeX at build time, so pages
+# Renders $...$ and $$...$$ math, and the \(...\) and \[...\] that kramdown
+# makes of $$...$$ in Markdown, to HTML with KaTeX at build time, so pages
 # arrive typeset instead of flashing raw TeX until the browser renders it.
 # Text inside <script>, <style>, <pre>, <code>, <textarea> and <title> (e.g.
-# the BibTeX blocks) is left alone. The browser-side KaTeX auto-render in
-# _includes/scripts.liquid stays as a fallback for anything not rendered here.
-# Needs Node.js; without it the build continues and the browser renders math.
+# the BibTeX blocks) is left alone. A page gets KaTeX's scripts (BROWSER_KATEX)
+# only if some of its math could not be rendered here, e.g. because Node.js is
+# missing; then the browser renders it.
 module Jekyll
   module KatexPrerender
     RENDERER = File.join(__dir__, "katex", "render.js")
     SKIP = %w[script style pre code textarea title].freeze
-    MATH = /(?<!\\)\$\$(.+?)(?<!\\)\$\$|(?<![\\$])\$(?!\s)([^$]+?)(?<![\s\\])\$(?!\d)/m
+    MATH = /
+      (?<!\\)\$\$(?<display>.+?)(?<!\\)\$\$ | \\\[(?<display>.+?)\\\] |
+      (?<![\\$])\$(?!\s)(?<inline>[^$]+?)(?<![\s\\])\$(?!\d) | \\\((?<inline>.+?)\\\)
+    /mx
+    BROWSER_KATEX = <<~HTML
+      <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+      <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "\\\\[", right: "\\\\]", display: true },
+              { left: "$", right: "$", display: false },
+              { left: "\\\\(", right: "\\\\)", display: false }
+            ]
+          });
+        });
+      </script>
+    HTML
 
     @cache = {}
     @node_missing = false
@@ -20,7 +40,7 @@ module Jekyll
     class << self
       def process(doc)
         html = doc.output
-        return unless html&.include?("$")
+        return unless html&.match?(/\$|\\[(\[]/)
 
         parts = html.split(/(<[^>]+>)/)
         skip_depth = 0
@@ -32,13 +52,14 @@ module Jekyll
 
             skip_depth += part.start_with?("</") ? -1 : 1
             skip_depth = 0 if skip_depth.negative?
-          elsif skip_depth.zero? && part.include?("$")
+          elsif skip_depth.zero?
             part.scan(MATH) { jobs << [i, Regexp.last_match] }
           end
         end
         return if jobs.empty?
 
-        rendered = render(jobs.map { |_, m| [tex(m), !m[1].nil?] })
+        rendered = render(jobs.map { |_, m| [tex(m), !m[:display].nil?] })
+        doc.output = html.sub("</body>") { "#{BROWSER_KATEX}</body>" } if rendered.nil?
         return if rendered.nil?
 
         # replace from the end of each text part so match offsets stay valid
@@ -54,13 +75,14 @@ module Jekyll
           end
           parts[i] = parts[i][0...m.begin(0)] + out + tail
         end
+        parts << BROWSER_KATEX if rendered.include?(nil) # (scripts after </html> still run)
         doc.output = parts.join
       end
 
       private
 
       def tex(match)
-        CGI.unescapeHTML((match[1] || match[2]).strip)
+        CGI.unescapeHTML((match[:display] || match[:inline]).strip)
       end
 
       def render(items)

@@ -72,7 +72,6 @@ $(document).ready(function () {
     var open = $(this).closest(".abstract.hidden").find(".bibtex.hidden").toggleClass("open").hasClass("open");
     $(this).attr("aria-expanded", open);
   });
-  $("a").removeClass("waves-effect waves-light");
 
   // open profile social/contact links in new tabs
   $(".contact-icons a").attr("target", "_blank").attr("rel", "noopener noreferrer");
