@@ -3,10 +3,12 @@
 // whatever space is left, which can leave one line with wide gaps; this
 // chooses the breaks of each whole paragraph at once so the spacing stays
 // even. Each paragraph is split into word and space spans once; on load and
-// whenever the column width changes, the breaks are set with <br> and each
-// line's spaces are widened with word-spacing (so link underlines stay
-// unbroken). Without JavaScript, or if no good breaks exist, the CSS
-// justification remains.
+// whenever the column width changes, each line's spaces are widened with
+// letter-spacing (word-spacing leaves gaps in link underlines in Safari) until
+// the line fills the column. The browser then has to break exactly there by
+// itself: nothing is added to the text, so it copies and searches like any
+// other. Without JavaScript, or if no good breaks exist, the CSS justification
+// remains.
 (function () {
   const paragraphs = [...document.querySelectorAll(".about-copy p:not(.about-closing)")];
   if (!paragraphs.length || !("ResizeObserver" in window)) return;
@@ -65,7 +67,7 @@
         if (prev && prev.type === "box" && /[-–—]$/.test(prev.el.textContent)) {
           list.push({ type: "penalty", el: prev.el, w: 0, p: 50, flagged: true });
         } else if (prev && prev.type === "box" && /\u00AD$/.test(prev.el.textContent)) {
-          list.push({ type: "penalty", el: prev.el, w: hyphen, p: 50, flagged: true, shy: true });
+          list.push({ type: "penalty", el: prev.el, w: hyphen, p: 50, flagged: true });
         }
         list.push({ type: "box", el: el, w: w });
       }
@@ -147,14 +149,15 @@
   }
 
   function reset(p) {
-    p.querySelectorAll("br.kp-br, .kp-hyphen").forEach((el) => el.remove());
-    p.querySelectorAll(".kp-space").forEach((s) => (s.style.wordSpacing = ""));
+    p.querySelectorAll(".kp-space").forEach((s) => (s.style.letterSpacing = ""));
   }
 
   function justify(p) {
     reset(p);
-    p.classList.remove("kp-on");
-    const width = p.getBoundingClientRect().width; // the column, before measuring
+    p.classList.remove("kp-on", "kp-set");
+    // the column, before measuring; a hair less, so that rounding never pushes
+    // the end of a full line down
+    const width = p.getBoundingClientRect().width - 0.5;
     p.classList.add("kp-on"); // one long line while measuring the words
     const list = items(p);
     // strict first, then looser (TeX's second pass and emergency stretch)
@@ -168,23 +171,19 @@
         const it = list[i];
         if (it.type !== "glue") continue;
         const extra = line.r >= 0 ? line.r * it.y : line.r * it.z;
-        it.el.style.wordSpacing = extra.toFixed(3) + "px";
-      }
-      const end = list[line.b];
-      if (end) {
-        const br = document.createElement("br");
-        br.className = "kp-br";
-        end.el.after(br);
-        if (end.shy) {
-          // a forced break shows no hyphen for a soft hyphen: draw one
-          const mark = document.createElement("span");
-          mark.className = "kp-hyphen";
-          mark.textContent = "-";
-          end.el.after(mark);
-        }
+        it.el.style.letterSpacing = extra.toFixed(3) + "px";
       }
     });
+    p.classList.replace("kp-on", "kp-set"); // wrap again, now at the chosen breaks
   }
+
+  // copied text comes without the invisible soft hyphens
+  document.addEventListener("copy", function (e) {
+    const text = String(window.getSelection());
+    if (!text.includes("\u00AD")) return;
+    e.clipboardData.setData("text/plain", text.replace(/\u00AD/g, ""));
+    e.preventDefault();
+  });
 
   let width = 0;
   function run() {

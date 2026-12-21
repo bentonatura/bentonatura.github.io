@@ -571,10 +571,15 @@ body.about-page > .container[role="main"] {
 
 .about-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 330px);
+  grid-template-columns: minmax(0, 1fr) 330px;
   column-gap: clamp(1.5rem, 4vw, 2.5rem);
   row-gap: 1.4rem;
   align-items: start;
+
+  // tablets: a narrower photo, so the bio's lines are long enough to space well
+  @media (max-width: 991px) {
+    grid-template-columns: minmax(0, 1fr) 240px;
+  }
 
   .post-header {
     grid-column: 1;
@@ -616,11 +621,20 @@ body.about-page > .container[role="main"] {
     text-align: justify;
 
     // set by assets/js/justify.js, which chooses the line breaks itself
-    // (Knuth–Plass) and widens each line's spaces to the column
-    &.kp-on {
-      white-space: nowrap;
+    // (Knuth–Plass) and widens each line's spaces to the column: one long line
+    // while it measures the words, then wrapped again
+    &.kp-on,
+    &.kp-set {
       text-align: left;
       hyphens: manual;
+    }
+
+    &.kp-on {
+      white-space: nowrap;
+    }
+
+    &.kp-set {
+      text-wrap: wrap; // "pretty" would move the chosen breaks
     }
 
     // its word spans keep the color of the text or link around them (spans
@@ -694,6 +708,12 @@ body.about-page > .container[role="main"] {
     margin-bottom: 0.125rem;
     font-size: 1.8rem;
     line-height: 1;
+
+    // tablets: within the narrower photo column
+    @media (min-width: 768px) and (max-width: 991px) {
+      gap: 0.95rem;
+      font-size: 1.5rem;
+    }
 
     a {
       margin: 0;
