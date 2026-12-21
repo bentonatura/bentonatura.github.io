@@ -414,7 +414,7 @@ ul.task-list input[type="checkbox"] {
       width: auto;
       vertical-align: -0.25em;
       margin-left: -0.4rem;
-      filter: grayscale(1);
+      filter: brightness(0);
       opacity: 0.85;
       transition: filter 0.2s ease, opacity 0.2s ease;
 
