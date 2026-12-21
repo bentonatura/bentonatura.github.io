@@ -133,25 +133,14 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.01em;
 }
 
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-em,
-div,
-li,
-span,
-strong {
+// the text colour, set once: everything else inherits it, or the colour of the
+// link, label or hovered title it is in
+body {
   color: var(--global-text-color);
 }
 
-// ...but rendered math and everything inside paper titles follow the colour
-// of their surroundings, e.g. the blue of a hovered title
-.katex span,
-.publications .title span {
+// bootstrap gives tables a near-black of their own
+.table {
   color: inherit;
 }
 
@@ -635,14 +624,6 @@ body.about-page > .container[role="main"] {
 
     &.kp-set {
       text-wrap: wrap; // "pretty" would move the chosen breaks
-    }
-
-    // its word spans keep the color of the text or link around them (spans
-    // default to the body text color)
-    .kp-word,
-    .kp-space,
-    .kp-hyphen {
-      color: inherit;
     }
   }
 
@@ -1688,7 +1669,6 @@ footer.sticky-bottom {
 
         .title-end {
           white-space: nowrap;
-          color: inherit; // follow the title's hover colour (a global rule colours spans)
         }
 
         // the arrow, with a larger area to click or tap than it shows
@@ -1760,7 +1740,6 @@ footer.sticky-bottom {
 
         em {
           font-style: normal;
-          color: inherit;
         }
       }
 
@@ -1902,7 +1881,6 @@ footer.sticky-bottom {
 
           .btn-label {
             margin-left: 0.3em;
-            color: inherit;
           }
 
           &:hover {
@@ -2226,6 +2204,11 @@ footer.sticky-bottom {
 // Rouge Color Customization
 figure.highlight {
   margin: 0 0 1rem;
+
+  // what the highlighter leaves unmarked (punctuation) is plain text
+  code {
+    color: var(--global-text-color);
+  }
 
   // Responsive code block container
   overflow-x: auto;
