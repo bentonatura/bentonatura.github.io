@@ -2997,6 +2997,16 @@ mjx-container[jax="CHTML"][display="true"] {
     opacity: 0;
     animation: cp-fade 1.2s ease-out 2.6s forwards;
   }
+
+  // the path follows the pointer (assets/js/central-path.js)
+  pointer-events: all;
+  cursor: crosshair;
+
+  &.live :is(.cp-path, .cp-iterate, .cp-optimum, .cp-glow) {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes cp-draw {
