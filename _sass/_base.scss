@@ -1027,6 +1027,30 @@ body.about-page > .container[role="main"] {
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
   background-color: var(--global-bg-color);
+
+  // level with the page text at every width: the container inside has the
+  // page's side padding, so the bar needs none of its own, ...
+  padding-right: 0;
+  padding-left: 0;
+
+  > .container {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  // ... and the links and the phone menu button reach out by their own side
+  // padding, so that the last icon ends where the text does
+  .navbar-nav {
+    margin-right: -6px;
+
+    @media (min-width: 993px) {
+      margin-right: -0.5rem;
+    }
+  }
+
+  .navbar-toggler {
+    margin-right: -0.75rem;
+  }
 }
 
 .navbar .dropdown-menu,
