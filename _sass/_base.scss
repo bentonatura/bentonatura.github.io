@@ -117,6 +117,11 @@ table td,
   font-weight: inherit;
 }
 
+// mdb.min.css sets 500, hardly different from the body's 450
+strong {
+  font-weight: 600;
+}
+
 ::selection {
   background: var(--global-theme-color);
   color: white;
@@ -824,6 +829,13 @@ body.about-page > .container[role="main"] {
       margin: 1.6rem 0 0.4rem;
       font-size: 1.3rem;
       font-weight: 600;
+    }
+
+    // running text: about 85 characters a line (tables use the full width)
+    > p,
+    > ul,
+    > ol {
+      max-width: 68ch;
     }
 
     // sections are separated by their headings already
@@ -1663,6 +1675,11 @@ footer.sticky-bottom {
         font-size: 1.1em;
         line-height: 1.4;
 
+        // math as heavy as the title around it
+        .katex .mord {
+          font-weight: 700;
+        }
+
         .title-end {
           white-space: nowrap;
         }
@@ -1946,6 +1963,7 @@ footer.sticky-bottom {
         border-left: 2px solid var(--global-soft-accent-color);
 
         p {
+          max-width: 68ch; // about 85 characters a line
           margin: 0.6rem 0 0.4rem 0.9rem;
         }
       }
