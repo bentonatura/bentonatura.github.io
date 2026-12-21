@@ -420,7 +420,7 @@ ul.task-list input[type="checkbox"] {
       width: auto;
       vertical-align: -0.25em;
       margin-left: -0.4rem;
-      filter: brightness(0);
+      filter: grayscale(1);
       opacity: 0.85;
       transition: filter 0.2s ease, opacity 0.2s ease;
 
@@ -994,6 +994,13 @@ body.about-page > .container[role="main"] {
     }
   }
 
+  // the dates start on the page's left edge, and the highlight of a row just
+  // before it: out by the cells' side padding
+  .table-responsive {
+    width: auto;
+    margin-left: -0.3rem;
+  }
+
   th {
     color: var(--global-text-color-light);
     font-size: 0.9em;
@@ -1031,7 +1038,6 @@ body.about-page > .container[role="main"] {
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
   background-color: var(--global-bg-color);
-  opacity: 0.95;
 }
 
 .navbar .dropdown-menu,
@@ -1095,12 +1101,17 @@ body.about-page > .container[role="main"] {
     &::after {
       content: '';
       position: absolute;
-      bottom: 0;
+      bottom: calc(0px - 0.5rem - 1px); // on the navbar's bottom line: past its padding and border
       left: 50%;
       width: 0;
       height: 2px;
       background: var(--global-theme-color);
       transition: width 0.2s ease, left 0.2s ease;
+
+      // the links are stacked in the phone menu, where the colour marks the page
+      @media (max-width: 575px) {
+        display: none;
+      }
     }
 
     &:hover::after {
@@ -1997,9 +2008,11 @@ footer.sticky-bottom {
 // empty left column so entries line up with the page's headings.
 .publications.flush {
   ol.bibliography li {
-    // keep the hover card, but pull it out so the text itself aligns
-    margin-left: calc(-0.75rem - 3px);
-    margin-right: calc(-0.75rem - 3px);
+    // keep the hover card, but pull it out so the text itself aligns. The
+    // leading 0px is needed: without it the CSS minifier used for the live site
+    // writes an invalid "- 0.75rem", and browsers drop the margin
+    margin-left: calc(0px - 0.75rem - 3px);
+    margin-right: calc(0px - 0.75rem - 3px);
     padding: 0.75rem calc(0.75rem + 3px) 0.75rem 0.75rem; // + the 3px left border
 
     .abbr {
@@ -2140,7 +2153,7 @@ footer.sticky-bottom {
     position: sticky;
     top: 4.5rem; // below the fixed navigation bar
     margin: 0;
-    padding-top: calc(0.6rem + 0.85rem); // level with the first title
+    padding-top: calc(0.6rem + 0.85rem + 5px); // on the baseline of the first title
     border-bottom: none; // drop the default heading underline
     // same look as the event dates (dark grey semibold, not link-blue)
     color: #374151;
