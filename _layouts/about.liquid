@@ -37,7 +37,7 @@ layout: default
       <script defer src="{{ '/assets/js/justify.js' | relative_url | bust_file_cache }}"></script>
 
       {% if page.profile %}
-        <aside class="profile about-profile">
+        <div class="profile about-profile">
           {% if page.profile.image %}
             {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
             {% if page.profile.image_mobile %}
@@ -80,7 +80,7 @@ layout: default
           {% if page.profile.more_info %}
             <div class="more-info">{{ page.profile.more_info }}</div>
           {% endif %}
-        </aside>
+        </div>
       {% endif %}
     </section>
 

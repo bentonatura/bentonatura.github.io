@@ -559,7 +559,7 @@ details.events-archive {
 // the right runs from the top of the name to the end of the bio.
 
 // less room under the nav-bar than the mt-5 other pages get
-body.about-page > .container[role="main"] {
+body.about-page > main.container {
   margin-top: 2rem !important;
 }
 
@@ -787,6 +787,11 @@ body.about-page > .container[role="main"] {
     font-weight: 600;
     line-height: 1.08;
     margin-bottom: 0;
+
+    // a page without a subtitle (News): the space a subtitle leaves below it
+    &:last-child {
+      margin-bottom: 2rem;
+    }
   }
 
   .post-description {

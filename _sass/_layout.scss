@@ -41,7 +41,7 @@ body.sticky-bottom-footer {
   flex-direction: column;
   min-height: 100vh;
 
-  > [role="main"] {
+  > main {
     flex: 1 0 auto;
   }
 }

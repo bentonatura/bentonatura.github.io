@@ -5,4 +5,4 @@ end_date: 2025-10-29
 inline: true
 ---
 
-[INFORMS 2025](https://meetings.informs.org/wordpress/annual/) in Atlanta, USA.
+[INFORMS 2025](https://meetings.informs.org/wordpress/annual2025/) in Atlanta, USA.
