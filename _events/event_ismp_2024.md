@@ -5,4 +5,4 @@ end_date: 2024-07-26
 inline: true 
 ---
 
-[ISMP 2024](https://ismp2024.gerad.ca) in Montréal, Canada.
+[ISMP 2024](https://web.archive.org/web/20240806200703/https://ismp2024.gerad.ca/) in Montréal, Canada.
