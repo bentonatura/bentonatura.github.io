@@ -10,7 +10,7 @@ $red-color: #ef4444 !default;
 $red-color-dark: #dc2626 !default;
 $orange-color: #f97316 !default;
 $blue-color: #3b82f6 !default;
-$blue-color-dark: #1e40af !default;
+$blue-color-dark: #143a6e !default; // hovered links
 $cyan-color: #06b6d4 !default;
 $light-cyan-color: color.adjust($cyan-color, $lightness: 25%);
 $green-color: #22c55e !default;
@@ -18,7 +18,7 @@ $green-color-lime: #84cc16 !default;
 $green-color-dark: #16a34a !default;
 $green-color-light: #dcfce7 !default;
 $green-color-bright: #10b981 !default;
-$purple-color: #2563eb !default; // Modern blue as primary theme color
+$purple-color: #1d4f91 !default; // the site's ink blue ("purple" is the theme's name for it)
 $light-purple-color: color.adjust($purple-color, $lightness: 25%);
 $pink-color: #ec4899 !default;
 $pink-color-light: #fce7f3 !default;
