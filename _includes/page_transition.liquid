@@ -1,0 +1,28 @@
+{% comment %}
+  While the page-change animation runs (_sass/_base.scss, @view-transition), the
+  browser draws snapshots over the page and links get no clicks. A press ends the
+  animation, and its click goes to whatever is under the pointer.
+  Inline in the head: it has to run before the first paint.
+{% endcomment %}
+<script>
+  addEventListener('pagereveal', function (reveal) {
+    var transition = reveal.viewTransition;
+    if (!transition) return;
+    var running = true;
+    var pressed = false;
+    transition.finished.finally(function () {
+      running = false;
+    });
+    addEventListener('pointerdown', function () {
+      pressed = running;
+      if (running) transition.skipTransition();
+    }, true);
+    addEventListener('click', function (event) {
+      if (!pressed || !event.isTrusted) return;
+      pressed = false;
+      if (event.target !== document.documentElement) return;
+      var target = document.elementFromPoint(event.clientX, event.clientY);
+      if (target && target !== event.target) target.dispatchEvent(new MouseEvent('click', event));
+    }, true);
+  });
+</script>
