@@ -157,10 +157,11 @@
         The arrow is the button that opens the abstract and links; a click
         anywhere on the paper does the same (assets/js/common.js). The title
         stays plain text, so it can be selected and copied. Its last word and
-        the arrow are kept on one line.
+        the arrow are kept on one line, and so are a formula and the word
+        before it.
       {% endcomment %}
       {% assign title_words = entry.title | split: ' ' %}
-      <div class="title">{{ title_words | pop | join: ' ' }} <span class="title-end">{{ title_words | last }}&nbsp;<button type="button" class="abstract-toggle" aria-expanded="false" aria-controls="{{ entry.key }}-details" aria-label="Abstract and links: {{ entry.title | strip_html | replace: '\ell_', 'ℓ' | remove: '$' | escape }}"><i class="fa-solid fa-chevron-down abstract-chevron" aria-hidden="true"></i></button></span></div>
+      <div class="title">{{ title_words | pop | join: ' ' | regex_replace: '(\S+ \$[^$]+\$\S*)', '<span class="text-nowrap">\1</span>' }} <span class="title-end">{{ title_words | last }}&nbsp;<button type="button" class="abstract-toggle" aria-expanded="false" aria-controls="{{ entry.key }}-details" aria-label="Abstract and links: {{ entry.title | strip_html | replace: '\ell_', 'ℓ' | remove: '$' | escape }}"><i class="fa-solid fa-chevron-down abstract-chevron" aria-hidden="true"></i></button></span></div>
     {% else %}
       <div class="title">{{ entry.title }}</div>
     {% endif %}
