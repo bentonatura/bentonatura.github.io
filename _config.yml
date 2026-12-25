@@ -391,7 +391,7 @@ imagemagick:
     - ".tiff"
     - ".gif"
   output_formats:
-    webp: "-auto-orient -quality 85"
+    webp: "-auto-orient -quality 75 -define webp:method=6 -define webp:use-sharp-yuv=1"
 
 # Lazy loading images
 #   If you enable lazy loading, all images will add the loading="lazy" attribute.

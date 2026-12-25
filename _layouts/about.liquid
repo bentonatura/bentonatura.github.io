@@ -50,7 +50,7 @@ layout: default
             {% capture sizes %}(min-width: 768px) 330px, 260px{% endcapture %}
             {%
               include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.alt
-              cache_bust=true mobile_path=profile_mobile_path
+              cache_bust=true mobile_path=profile_mobile_path fetchpriority="high"
             %}
           {% endif %}
           {% if page.social %}

@@ -51,17 +51,19 @@ jobs:
         env:
           JEKYLL_ENV: production
 
-      # The theme ships all of Font Awesome; keep only the icons the site uses
-      # (bin/subset_icon_fonts.py finds them in the built pages).
+      # The theme ships all of Font Awesome and Academicons, and EB Garamond is
+      # the full release; keep only the icons and characters the site uses
+      # (the scripts find them in the built pages).
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Trim icon fonts
+      - name: Trim fonts
         run: |
           pip install --quiet fonttools==4.55.6 brotli==1.1.0
           python bin/subset_icon_fonts.py _site
+          python bin/subset_text_fonts.py _site
 
       # Drop the CSS rules no page uses (most of Bootstrap, MDB and Font Awesome).
       - name: Strip unused CSS
@@ -71,6 +73,10 @@ jobs:
           --content "_site/**/*.html" "_site/**/*.js"
           --skippedContentGlobs "_site/assets/**/*.html"
           --output _site/assets/css/
+
+      # The page can be drawn as soon as it arrives, without waiting for CSS files.
+      - name: Inline CSS
+        run: python bin/inline_css.py _site "${{ steps.pages.outputs.base_path }}"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

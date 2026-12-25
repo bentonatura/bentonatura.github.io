@@ -28,8 +28,9 @@
 <link rel="preload" href="{{ '/assets/fonts/EBGaramond-wght.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
 {% if site.enable_math %}
-<!-- KaTeX -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+<!-- KaTeX: self-hosted (same version, fonts from the CDN) so the deploy can inline it;
+     in its own folder, which the deploy's unused-CSS step leaves alone -->
+<link rel="stylesheet" href="{{ '/assets/css/katex/katex.min.css' | relative_url | bust_file_cache }}">
 <style>.katex { font-size: 1em; }</style>
 {% endif %}
 
